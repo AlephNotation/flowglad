@@ -48,6 +48,7 @@ import {
   UsageCreditStatus,
   UsageCreditType,
 } from '@/types'
+import { CacheDependency } from '@/utils/cache'
 
 /**
  * Retrieves a map of price IDs to their associated features and productFeatures.
@@ -725,5 +726,10 @@ export const addFeatureToSubscriptionItem = async (
   return {
     result: { subscriptionItemFeature },
     ledgerCommand,
+    cacheInvalidations: [
+      CacheDependency.subscriptionItemFeatures(
+        manualSubscriptionItem.id
+      ),
+    ],
   }
 }
